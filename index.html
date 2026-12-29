@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080615">
+<title>A Universe Where It's Always You ✦</title>
+<style>
+#musicToggle{position:fixed;right:16px;top:16px;z-index:20;border:1px solid #a88aff77;background:#17112feF;color:#e6dcff;border-radius:999px;padding:10px 14px;font:600 .76rem 'DM Mono',monospace;cursor:pointer;box-shadow:0 6px 24px #0007;backdrop-filter:blur(8px)}#musicToggle:hover{background:#29204a}#musicToggle .music-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#796b91;margin-right:7px}#musicToggle.on .music-dot{background:#bca4ff;box-shadow:0 0 10px #bca4ff}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080615;--violet:#8b63ff;--lav:#cbbaff;--text:#f6f1ff;--muted:#b9afd5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:30px 16px}.hidden{display:none!important}.wrap{width:min(1050px,100%);margin:auto}
+.eyebrow{font:500 .7rem 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#a995ed}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}h1{font-size:clamp(2.5rem,8vw,5.6rem);line-height:.98;letter-spacing:-.06em;margin:16px 0}h1 span{color:#ad91ff}
+p{color:var(--muted);line-height:1.8}.hero{text-align:center}.planet{width:190px;height:190px;border-radius:50%;margin:0 auto 26px;position:relative;background:radial-gradient(circle at 34% 28%,#c5b5ff,#7450d2 18%,#3a237e 49%,#100c2a 76%);box-shadow:0 0 45px #8057ee99,0 0 120px #542da866;animation:float 5s ease-in-out infinite}.planet:before{content:"";position:absolute;inset:45px -35px;border:2px solid #b9a4ff99;border-radius:50%;transform:rotate(-24deg)}@keyframes float{50%{transform:translateY(-12px)}}
+.btn{border:1px solid #a88aff88;background:linear-gradient(135deg,#7954dc,#48298e);color:white;padding:14px 23px;border-radius:999px;font:700 .95rem 'DM Sans';cursor:pointer;box-shadow:0 8px 30px #633ec944;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}.btn.secondary{background:#21183d;box-shadow:none}.hero .btn{margin-top:24px}.hint{font-size:.78rem;color:#8e83ae;margin-top:12px}
+.section-head{text-align:center;margin:0 auto 18px;max-width:740px}.section-head h2{font-size:clamp(1.8rem,5vw,3rem);margin:8px 0}.section-head p{margin:0}
+.game-frame{border:1px solid #9273e955;border-radius:22px;padding:12px;background:linear-gradient(145deg,#17112fdd,#0b0919ee);box-shadow:0 25px 90px #0009}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 5px 12px;font:500 .76rem 'DM Mono',monospace;color:#b9abd9;flex-wrap:wrap}.stat strong{color:#fff}.hearts{color:#c7b2ff;letter-spacing:.08em}
+.stage{position:relative;border-radius:15px;overflow:hidden;background:#080719;border:1px solid #9c7aff33}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:#080615c9;backdrop-filter:blur(5px)}.overlaybox{max-width:440px}.overlay h3{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 7px}.overlay p{font-size:.9rem;line-height:1.6;margin:8px 0 17px}
+.hudline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 3px 0;font: .7rem 'DM Mono',monospace;color:#9388b4}.bar{height:5px;background:#2a2144;border-radius:9px;overflow:hidden;margin-top:7px}.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7150ce,#c6b2ff);transition:width .15s}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px auto 2px}.controls button{width:48px;height:43px;border:1px solid #8065c966;border-radius:12px;background:#21183d;color:#fff;font-size:1.1rem;touch-action:none}.pad{display:grid;gap:5px}.padrow{display:flex;gap:5px}.boost{height:48px!important;width:72px!important;font:600 .65rem 'DM Mono'!important;color:#d9ccff!important}
+.note{text-align:center;font-size:.74rem;color:#82779f;margin-top:10px}.missionlog{margin-top:13px;padding:12px 15px;border:1px solid #8f70d933;border-radius:13px;background:#15102a;color:#cbbcff;text-align:center;font-size:.85rem;min-height:45px}
+.letter{max-width:730px;margin:auto;padding:clamp(24px,5vw,48px);border:1px solid #a889ff55;border-radius:25px;background:linear-gradient(145deg,#1b1438,#100d23);box-shadow:0 24px 80px #0008}.letter h2{font-size:clamp(2rem,5vw,3rem);margin:10px 0 22px}.letter p{color:#d3c9e9;line-height:1.95}.sign{font:1.35rem 'Space Grotesk';color:#c5adff;margin-top:25px}
+footer{position:relative;z-index:1;text-align:center;padding:22px 12px 35px;color:#71678c;font: .65rem 'DM Mono';letter-spacing:.13em}
+@media(max-width:600px){.planet{width:140px;height:140px}.screen{padding:24px 12px}.game-frame{padding:8px}.topbar{font-size:.68rem}.controls button{width:43px;height:42px}.letter{border-radius:18px}}
+</style></head>
+<body><button id="musicToggle" type="button" aria-pressed="false"><span class="music-dot"></span>Music: Off</button><canvas id="stars"></canvas><main>
+<section class="screen" id="welcome"><div class="wrap hero">
+<div class="eyebrow">A transmission from somewhere in the galaxy</div><div class="planet"></div>
+<div class="eyebrow">Incoming message · addressed to Ashuuu</div>
+<h1>A Universe<br><span>Where It's Always You</span></h1>
+<p>Beyond the stars, past the planets, there's a little universe with your name on it.<br>But captain… some cheeky space pirates are after its hearts.</p>
+<button class="btn" onclick="show('briefing')">Accept your mission&nbsp; ✦</button><div class="hint">Headphones optional · Curiosity essential</div>
+</div></section>
+<section class="screen hidden" id="briefing"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Mission briefing · Star sector 07</div><h2>Captain Ashu, we need you.</h2><p>A space pirate is trying to steal the ten hearts scattered across this galaxy. Reach each heart before they do. Bring all ten home to unlock a message waiting just for you.</p></div>
+<div class="game-frame" style="max-width:680px;margin:auto;padding:22px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center">
+<div><div style="font-size:2rem">💜</div><b>10 hearts</b><div class="note">Recover every one</div></div>
+<div><div style="font-size:2rem">🛸</div><b>1 pirate ship</b><div class="note">One pirate is waiting in the outer galaxy</div></div>
+<div><div style="font-size:2rem">⏱️</div><b>180 seconds</b><div class="note">Make every second count</div></div>
+</div><div style="border-top:1px solid #ffffff18;margin:20px 0 16px;padding-top:16px;text-align:center;color:#c6b9e2;font-size:.9rem;line-height:1.7">Move with <b>WASD / arrow keys</b>. Hold <b>SPACE</b> to use your limited star boost. On a phone, use the controls. Avoid the asteroids, defend the hearts, and bring all ten home.</div>
+<div style="text-align:center"><button class="btn" onclick="launchGame()">Launch your spaceship 🚀</button></div></div></div></section>
+<section class="screen hidden" id="gameScreen"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Live mission · Heart retrieval protocol</div><h2>Don't let them get there first.</h2><p>Watch the pirate ships. They're chasing the same hearts you are.</p></div>
+<div class="game-frame">
+<div class="topbar"><span class="stat">CAPTAIN <strong>ASHU</strong></span><span class="hearts" id="heartStat">♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡</span><span class="stat">TIME <strong id="timer">75</strong>s</span><span class="stat">HULL <strong id="hull">♥ ♥ ♥</strong></span></div>
+<div class="stage"><canvas id="game" width="960" height="540"></canvas>
+<div class="overlay" id="gameOverlay"><div class="overlaybox"><h3 id="overlayTitle">Engines ready?</h3><p id="overlayText">Move Ashu with WASD or arrow keys and collect all 10 purple hearts. Hold SPACE to boost. After 2 hearts, one pirate appears. Aim Ashu at the pirate and press X or F to fire. Hit it 3 times to defeat it. Avoid asteroids. You have 180 seconds and 3 shields.</p><button class="btn" id="overlayBtn" onclick="startRound()">Start mission</button></div></div></div>
+<div class="bar"><i id="boostBar"></i></div><div class="hudline"><span>STAR BOOST <span id="boostText">100%</span></span><span>SECTOR <span id="sector">01</span> / 01</span><span id="pirateStatus">PIRATE: DORMANT</span></div>
+<div class="controls">
+<button data-key="ArrowLeft">←</button><div class="pad"><button data-key="ArrowUp">↑</button><div class="padrow"><button data-key="ArrowDown">↓</button></div></div><button data-key="ArrowRight">→</button><button class="boost" data-key=" ">BOOST<br>HOLD</button>
+</div><div class="note">Keyboard: WASD / arrows · SPACE to boost · X or F to fire when the pirate arrives · Touch controls supported</div>
+<div class="missionlog" id="missionLog">Mission control: retrieve the hearts before the pirates.</div>
+</div></div></section>
+<section class="screen hidden" id="ending"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Mission accomplished · All hearts recovered</div><h2>You brought them all home.</h2><p>The pirates couldn't take what was always meant for you.</p></div>
+<article class="letter"><div class="eyebrow">Private transmission · For Ashuuu only</div><h2>To my Ashu, 💜</h2>
+<p>Out of all the places in this enormous universe, you are still my favourite place to find.</p>
+<p>Even when days get busy and distance makes things feel a little harder, please remember that you matter to me more than a screen can ever show. I may be working towards a thousand things right now, but that doesn't make you any less special or loved.</p>
+<p>If I could send you one thing through all these stars, it would be a reminder that I'm cheering for you, thinking of you, and looking forward to all the little moments we still get to make together.</p>
+<p>So whenever the universe feels too big, come back to this one. There's always a place here that's yours.</p>
+<div class="sign">Always choosing you. ♡<br>miluuu</div></article>
+<div style="text-align:center;margin-top:24px"><button class="btn secondary" onclick="show('welcome')">Return to the galaxy ↻</button></div>
+</div></section>
+<section class="screen hidden" id="failed"><div class="wrap hero"><div class="eyebrow">Signal lost · Mission failed</div><h2 style="font-size:clamp(2rem,6vw,3.5rem)">The pirates got away this time.</h2><p>Every good captain gets another shot. Refuel, take a breath, and bring those hearts home.</p><button class="btn" onclick="launchGame()">Retry mission ↻</button></div></section>
+</main><footer>MADE WITH A LITTLE BIT OF MAGIC · JUST FOR ASHUUU</footer>
+<script>
+const bg=document.getElementById('stars'),bctx=bg.getContext('2d');let starfield=[];
+function sizeBg(){bg.width=innerWidth*devicePixelRatio;bg.height=innerHeight*devicePixelRatio;bg.style.width=innerWidth+'px';bg.style.height=innerHeight+'px';starfield=Array.from({length:160},()=>({x:Math.random()*bg.width,y:Math.random()*bg.height,r:Math.random()*1.5+.3,a:Math.random()*.65+.2}))}
+function bgLoop(){bctx.clearRect(0,0,bg.width,bg.height);for(const s of starfield){bctx.globalAlpha=s.a;bctx.fillStyle='#d8ccff';bctx.fillRect(s.x,s.y,s.r*devicePixelRatio,s.r*devicePixelRatio)}bctx.globalAlpha=1;requestAnimationFrame(bgLoop)}addEventListener('resize',sizeBg);sizeBg();bgLoop();
+function show(id){stopGame();if(id==='ending')startLetterMusic();else stopLetterMusic();document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})}
+const c=document.getElementById('game'),ctx=c.getContext('2d');let active=false,raf=0,last=0,timeLeft=180,hearts=[],pirates=[],piratesAwake=false,pirateDelay=0,heartsCollectedAtWake=0,shots=[],shotCooldown=0,asteroids=[],particles=[],collected=0,hull=3,boost=100,player={x:110,y:270,vx:0,vy:0,angle:0},keys={},elapsed=0,flash=0;
+const W=960,H=540;
+function stopGame(){active=false;cancelAnimationFrame(raf)}
+function launchGame(){show('gameScreen');resetGame();document.getElementById('gameOverlay').classList.remove('hidden');document.getElementById('overlayTitle').textContent='Engines ready?';document.getElementById('overlayText').textContent='Move Ashu with WASD or arrow keys and collect all 10 purple hearts. Hold SPACE to boost. After 2 hearts, one pirate appears. Aim Ashu at the pirate and press X or F to fire. Hit it 3 times to defeat it. Avoid asteroids. You have 180 seconds and 3 shields.';document.getElementById('overlayBtn').textContent='Start mission'}
+function resetGame(){collected=0;hull=3;boost=100;timeLeft=180;elapsed=0;piratesAwake=false;pirateDelay=0;heartsCollectedAtWake=0;shots=[];shotCooldown=0;player={x:110,y:270,vx:0,vy:0,angle:0};hearts=[{x:250,y:95},{x:445,y:425},{x:675,y:115},{x:835,y:390},{x:545,y:270},{x:145,y:420},{x:365,y:245},{x:745,y:275},{x:875,y:115},{x:590,y:465}].map((p,i)=>({...p,phase:i*1.7,alive:true}));pirates=[{x:900,y:270,speed:.46,alive:true,hp:3,hitFlash:0}];asteroids=Array.from({length:10},(_,i)=>({x:90+(i*137)%790,y:45+(i*83)%450,r:10+(i%3)*5,phase:i*2}));particles=[];updateHud();draw()}
+function updateHud(){document.getElementById('heartStat').textContent=Array.from({length:10},(_,i)=>i<collected?'♥':'♡').join(' ');document.getElementById('timer').textContent=Math.max(0,Math.ceil(timeLeft));document.getElementById('hull').textContent='♥ '.repeat(hull)||'—';document.getElementById('boostBar').style.width=boost+'%';document.getElementById('boostText').textContent=Math.round(boost)+'%';document.getElementById('pirateStatus').textContent=piratesAwake?(pirates.some(p=>p.alive)?'PIRATE: '+pirates.find(p=>p.alive).hp+'/3 ARMOUR':'PIRATE DEFEATED'):'PIRATE: DORMANT'}
+function startRound(){if(active)return;document.getElementById('gameOverlay').classList.add('hidden');active=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function drawShip(x,y,angle,color,scale=1,playerShip=false){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);
+ctx.shadowColor=color;ctx.shadowBlur=playerShip?22:13;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(23,0);ctx.lineTo(-15,-13);ctx.lineTo(-9,0);ctx.lineTo(-15,13);ctx.closePath();ctx.fill();
+ctx.shadowBlur=0;ctx.fillStyle=playerShip?'#e7deff':'#24143e';ctx.beginPath();ctx.ellipse(2,0,8,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=playerShip?'#bba4ff':'#ffb66b';ctx.fillRect(-19,-3,7,6);
+ctx.fillStyle=playerShip?'#9c78ff':'#ff985e';ctx.beginPath();ctx.moveTo(-15,-7);ctx.lineTo(-29,0);ctx.lineTo(-15,7);ctx.fill();
+if(playerShip){ctx.strokeStyle='#d6c8ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.stroke()}ctx.restore()}
+function drawHeart(x,y,phase){ctx.save();ctx.translate(x,y+Math.sin(elapsed*3+phase)*5);ctx.shadowColor='#ad8cff';ctx.shadowBlur=23;ctx.fillStyle='#b99bff';ctx.beginPath();ctx.moveTo(0,13);ctx.bezierCurveTo(-34,-8,-16,-29,0,-15);ctx.bezierCurveTo(16,-29,34,-8,0,13);ctx.fill();ctx.restore()}
+function drawAsteroid(a){ctx.save();ctx.translate(a.x,a.y);ctx.rotate(elapsed*.15+a.phase);ctx.fillStyle='#51466f';ctx.strokeStyle='#a092c8';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<8;i++){let ang=i*Math.PI/4,r=a.r*(.8+(i%3)*.13);ctx.lineTo(Math.cos(ang)*r,Math.sin(ang)*r)}ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#82769e';ctx.fillRect(-3,-2,4,3);ctx.restore()}
+function draw(){ctx.fillStyle='#080719';ctx.fillRect(0,0,W,H);
+ // parallax star layers
+ for(let i=0;i<160;i++){let x=(i*193-elapsed*(i%3+1)*5+W*10)%W,y=(i*97)%H;ctx.globalAlpha=.22+(i%5)*.12;ctx.fillStyle=i%9===0?'#bba4ff':'#d8d0f2';ctx.fillRect(x,y,i%8===0?3:1.5,i%8===0?3:1.5)}ctx.globalAlpha=1;
+ // planets and rings
+ [[170,110,65,'#24164f'],[800,140,90,'#21184a'],[730,470,48,'#302064']].forEach(([x,y,r,col])=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.strokeStyle='#8062c9';ctx.globalAlpha=.35;ctx.beginPath();ctx.ellipse(x,y,r+20,r*.33,-.35,0,7);ctx.stroke();ctx.globalAlpha=1});
+ asteroids.forEach(drawAsteroid);hearts.filter(h=>h.alive).forEach(h=>drawHeart(h.x,h.y,h.phase));if(piratesAwake)pirates.filter(p=>p.alive).forEach(p=>{drawShip(p.x,p.y,Math.atan2(player.y-p.y,player.x-p.x),'#ff9866',1.15,false);ctx.save();ctx.fillStyle='#ffb07a';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('PIRATE  '+p.hp+'/3',p.x,p.y-27);ctx.restore()});
+shots.forEach(s=>{ctx.save();ctx.shadowColor='#c7a8ff';ctx.shadowBlur=18;ctx.fillStyle='#e4d7ff';ctx.beginPath();ctx.arc(s.x,s.y,5,0,Math.PI*2);ctx.fill();ctx.restore()});drawShip(player.x,player.y,player.angle,'#a78aff',1.1,true);
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/28);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3)});ctx.globalAlpha=1;
+ if(flash>0){ctx.fillStyle=`rgba(170,120,255,${flash/18*.17})`;ctx.fillRect(0,0,W,H)}}
+function burst(x,y,color){for(let i=0;i<12;i++)particles.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,life:28,color})}
+function endGame(success,reason=''){stopGame();if(success){stopMusic();playVictorySound();}const ov=document.getElementById('gameOverlay');ov.classList.remove('hidden');document.getElementById('overlayTitle').textContent=success?'All hearts recovered!':'The pirates got away!';document.getElementById('overlayText').textContent=success?'Captain Ashu, you saved every heart. Your private transmission is ready.':reason==='time'?'Time ran out! The hearts are still out there. Try again with the full 180 seconds.':reason==='hull'?'Ashu ran out of ship shields after asteroid collisions. Avoid the rocks and try again.':'The mission ended. Refuel and give it another try, captain.';document.getElementById('overlayBtn').textContent=success?'Read your letter ✦':'Try again';document.getElementById('overlayBtn').onclick=()=>success?show('ending'):launchGame()}
+function loop(now){if(!active)return;let dt=Math.min((now-last)/16.67,2);last=now;elapsed+=dt/60;timeLeft-=dt/60;if(timeLeft<=0){timeLeft=0;updateHud();endGame(false,'time');return}
+let ix=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),iy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0),moving=ix||iy,boosting=(keys[' ']||keys.Space)&&boost>0;
+let speed=boosting?5.3:3.1;if(boosting)boost=Math.max(0,boost-0.75*dt);else boost=Math.min(100,boost+.18*dt);
+if(moving){let len=Math.hypot(ix,iy);player.vx+=(ix/len)*.42*dt;player.vy+=(iy/len)*.42*dt;player.angle=Math.atan2(iy,ix)}else{player.vx*=Math.pow(.91,dt);player.vy*=Math.pow(.91,dt)}
+let max=boosting?speed:3.8;let v=Math.hypot(player.vx,player.vy);if(v>max){player.vx=player.vx/v*max;player.vy=player.vy/v*max}player.x=Math.max(25,Math.min(W-25,player.x+player.vx*dt));player.y=Math.max(25,Math.min(H-25,player.y+player.vy*dt));
+if(boosting&&moving&&Math.random()<.7)particles.push({x:player.x-Math.cos(player.angle)*18,y:player.y-Math.sin(player.angle)*18,vx:-Math.cos(player.angle)*2,vy:-Math.sin(player.angle)*2,life:18,color:'#a88aff'});
+// The pirates stay out of the galaxy until Ashu secures two hearts.
+if(!piratesAwake && collected>=2){piratesAwake=true;pirateDelay=3;heartsCollectedAtWake=collected;document.getElementById('missionLog').textContent='Pirate incoming! Ashu, get ready to fight — press X or F to fire!';updateHud();}
+if(piratesAwake && pirateDelay>0){pirateDelay=Math.max(0,pirateDelay-dt/60);if(pirateDelay===0)document.getElementById('missionLog').textContent='The pirate is here! Fire with X or F to protect the hearts!';}
+// Ashu can fight back: press X or F to fire violet energy shots.
+shotCooldown=Math.max(0,shotCooldown-dt/60);
+if((keys.x||keys.X||keys.f||keys.F) && shotCooldown<=0){
+  shots.push({x:player.x+Math.cos(player.angle)*24,y:player.y+Math.sin(player.angle)*24,vx:Math.cos(player.angle)*8.5,vy:Math.sin(player.angle)*8.5,life:70});
+  shotCooldown=.32;
+}
+// Move shots and let them damage the pirate.
+shots=shots.filter(s=>s.life>0 && s.x>-10 && s.x<W+10 && s.y>-10 && s.y<H+10);
+for(const s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;
+  for(const p of pirates.filter(q=>q.alive)){if(Math.hypot(s.x-p.x,s.y-p.y)<25){s.life=0;p.hp--;p.hitFlash=8;burst(p.x,p.y,'#c9a8ff');
+    if(p.hp<=0){p.alive=false;document.getElementById('missionLog').textContent='PIRATE DEFEATED! Ashu protected your hearts. Keep collecting!';}
+    else document.getElementById('missionLog').textContent='Direct hit! The pirate is taking damage — keep firing, Ashu!';
+    updateHud();break;
+  }}
+}
+// Once activated, pirates pursue the nearest available heart.
+// Hearts stolen by the pirate return after a short delay; the mission continues.
+for(const h of hearts){if(!h.alive && h.respawn>0){h.respawn=Math.max(0,h.respawn-dt/60);if(h.respawn===0){h.alive=true;document.getElementById('missionLog').textContent='A stolen heart has returned! Go collect it, captain.';}}}
+// Player pickup is checked before pirate theft so Ashu wins a fair tie.
+for(const h of hearts.filter(h=>h.alive)){if(Math.hypot(player.x-h.x,player.y-h.y)<25){h.alive=false;collected++;burst(h.x,h.y,'#b99bff');document.getElementById('missionLog').textContent=['First heart secured. Keep flying, captain.','Two hearts safe. The pirates are getting nervous.','Three hearts already — lovely flying!','Four hearts safe.','Halfway there — five hearts collected!','Six hearts home. Keep going, captain.','Seven hearts safe. You are unstoppable.','Eight hearts! The galaxy is almost yours.','Just two more, Ashu!','All ten hearts are safe. You did it, Ashu.'][collected-1];if(collected===10){updateHud();draw();endGame(true);return}}}
+if(piratesAwake && pirateDelay<=0)for(const p of pirates.filter(q=>q.alive)){let targets=hearts.filter(h=>h.alive);if(!targets.length)break;let target=targets.reduce((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)<Math.hypot(b.x-p.x,b.y-p.y)?a:b);let ang=Math.atan2(target.y-p.y,target.x-p.x);p.x+=Math.cos(ang)*p.speed*dt;p.y+=Math.sin(ang)*p.speed*dt;
+if(Math.hypot(p.x-target.x,p.y-target.y)<15 && target.alive){target.alive=false;target.respawn=5;burst(target.x,target.y,'#ff9c6a');document.getElementById('missionLog').textContent='The pirate grabbed a heart! It will return in 5 seconds — Ashu, fight back with X or F!';updateHud();}}
+for(const a of asteroids){let d=Math.hypot(player.x-a.x,player.y-a.y);if(d<a.r+13&&flash<=0){hull--;flash=45;player.vx+=(player.x-a.x)*.12;player.vy+=(player.y-a.y)*.12;burst(player.x,player.y,'#a78aff');document.getElementById('missionLog').textContent='Asteroid impact! Watch your flight path.';if(hull<=0){updateHud();endGame(false,'hull');return}}}
+if(flash>0)flash-=dt;particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});updateHud();draw();raf=requestAnimationFrame(loop)}
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','x','X','f','F'].includes(e.key))e.preventDefault();keys[e.key]=true;keys[e.key.toLowerCase()]=true});addEventListener('keyup',e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false});
+document.querySelectorAll('[data-key]').forEach(btn=>{let k=btn.dataset.key;const down=e=>{e.preventDefault();keys[k]=true};const up=e=>{e.preventDefault();keys[k]=false};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointerleave',up);btn.addEventListener('pointercancel',up)});
+resetGame();
+// Explicit click wiring keeps the mission control button reliable on static hosts.
+document.getElementById('overlayBtn').addEventListener('click',startRound);
+window.startRound=startRound;window.launchGame=launchGame;window.show=show;
+
+// Original, synthesized ambient space music. It uses Web Audio (no external track).
+let musicCtx=null,musicOn=false,musicNodes=[],musicTimer=null,musicStep=0;
+const musicChords=[[146.83,174.61,220.00],[130.81,164.81,196.00],[110.00,146.83,174.61],[123.47,155.56,185.00]];
+const musicNotes=[440.00,523.25,659.25,587.33,523.25,392.00,440.00,523.25,493.88,587.33,659.25,587.33,440.00,392.00,349.23,392.00];
+function setMusicButton(){const b=document.getElementById('musicToggle');b.classList.toggle('on',musicOn);b.setAttribute('aria-pressed',String(musicOn));b.innerHTML='<span class="music-dot"></span>Music: '+(musicOn?'On':'Off')}
+function startMusic(){
+  if(musicOn)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){const b=document.getElementById('musicToggle');b.textContent='Music unavailable';return;}
+  if(!musicCtx)musicCtx=new AC();
+  musicCtx.resume();musicOn=true;
+  const master=musicCtx.createGain();master.gain.value=.16;master.connect(musicCtx.destination);musicNodes.push(master);
+  const padGain=musicCtx.createGain();padGain.gain.value=.42;padGain.connect(master);
+  const filter=musicCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=850;filter.connect(padGain);
+  [0,1,2].forEach((n)=>{const o=musicCtx.createOscillator();const g=musicCtx.createGain();o.type=n===1?'triangle':'sine';o.frequency.value=musicChords[0][n];g.gain.value=[.34,.20,.13][n];o.connect(g);g.connect(filter);o.start();musicNodes.push(o,g)});
+  const now=musicCtx.currentTime;
+  const padOsc=musicNodes.filter(n=>n&&n.frequency);
+  let chordIndex=0;
+  function changeChord(){if(!musicOn)return;chordIndex=(chordIndex+1)%musicChords.length;const t=musicCtx.currentTime;padOsc.forEach((o,i)=>o.frequency.setTargetAtTime(musicChords[chordIndex][i],t,1.1));}
+  musicTimer=setInterval(changeChord,5200);
+  const pluckGain=musicCtx.createGain();pluckGain.gain.value=.24;pluckGain.connect(master);musicNodes.push(pluckGain);
+  musicTimer2=setInterval(()=>{if(!musicOn)return;const t=musicCtx.currentTime;const osc=musicCtx.createOscillator();const env=musicCtx.createGain();osc.type='sine';osc.frequency.value=musicNotes[musicStep++%musicNotes.length];env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(.12,t+.035);env.gain.exponentialRampToValueAtTime(.0001,t+1.1);osc.connect(env);env.connect(pluckGain);osc.start(t);osc.stop(t+1.15)},760);
+  setMusicButton();
+}
+let musicTimer2=null;
+function stopMusic(){
+  if(!musicOn)return;musicOn=false;clearInterval(musicTimer);clearInterval(musicTimer2);
+  if(musicCtx){const t=musicCtx.currentTime;musicNodes.forEach(n=>{try{if(n.gain)n.gain.setTargetAtTime(.0001,t,.08);else if(n.stop)n.stop(t+.5)}catch(e){}})}
+  musicNodes=[];setMusicButton();
+}
+
+// A warm, playful little love theme, reserved only for the letter.
+let letterTimer=null,letterNodes=[],letterCtx=null,letterMaster=null,letterStartDelay=null;
+function startLetterMusic(){
+  stopLetterMusic();
+  // Let the short victory fanfare finish before the letter soundtrack begins.
+  letterStartDelay=setTimeout(()=>{
+    letterStartDelay=null;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      letterCtx=new AC();if(letterCtx.state==='suspended')letterCtx.resume();
+      const ac=letterCtx;
+      letterMaster=ac.createGain();letterMaster.gain.value=.0001;letterMaster.connect(ac.destination);
+      letterMaster.gain.setTargetAtTime(.20,ac.currentTime,.9);
+      // Soft sustained major-7th / add-9 chords give it a warm, affectionate feel.
+      const progressions=[[130.81,164.81,196.00,246.94],[98.00,146.83,196.00,220.00],[110.00,164.81,220.00,261.63],[87.31,130.81,174.61,220.00]];
+      let chordIndex=0;
+      function setChord(){
+        const chord=progressions[chordIndex++%progressions.length],t=ac.currentTime;
+        chordOsc.forEach((o,i)=>o.frequency.setTargetAtTime(chord[i],t,.7));
+      }
+      const chordOsc=[];
+      progressions[0].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i===0?'sine':'triangle';o.frequency.value=f;g.gain.value=[.15,.055,.045,.025][i];o.connect(g);g.connect(letterMaster);o.start();chordOsc.push(o);letterNodes.push(o,g)});
+      // A gently bouncing melody with rounded, bell-like plucks.
+      const melody=[392.00,493.88,587.33,493.88,440.00,523.25,659.25,523.25,392.00,493.88,587.33,659.25,587.33,523.25,440.00,493.88];
+      let step=0;
+      function pluck(){
+        if(!letterCtx||!letterMaster)return;
+        const t=ac.currentTime,f=melody[step++%melody.length];
+        const o=ac.createOscillator(),g=ac.createGain(),tone=ac.createBiquadFilter();
+        o.type='triangle';o.frequency.setValueAtTime(f,t);tone.type='lowpass';tone.frequency.value=1900;
+        g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.72);
+        o.connect(tone);tone.connect(g);g.connect(letterMaster);o.start(t);o.stop(t+.76);
+      }
+      setChord();pluck();
+      letterTimer=setInterval(()=>{setChord();},3200);
+      letterPluckTimer=setInterval(pluck,390);
+    }catch(e){}
+  },1800);
+}
+let letterPluckTimer=null;
+function stopLetterMusic(){
+  if(letterStartDelay){clearTimeout(letterStartDelay);letterStartDelay=null;}
+  if(letterTimer){clearInterval(letterTimer);letterTimer=null;}
+  if(letterPluckTimer){clearInterval(letterPluckTimer);letterPluckTimer=null;}
+  if(letterCtx){
+    try{const t=letterCtx.currentTime;if(letterMaster)letterMaster.gain.setTargetAtTime(.0001,t,.18);letterNodes.forEach(n=>{if(n.stop)try{n.stop(t+.8)}catch(e){}});setTimeout(()=>{try{letterCtx&&letterCtx.close()}catch(e){}letterCtx=null;letterMaster=null;},1000);}catch(e){}
+  }
+  letterNodes=[];
+}
+
+// A separate, bright victory fanfare (distinct from the ambient loop).
+function playVictorySound(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    const ac=musicCtx||new AC();if(ac.state==='suspended')ac.resume();
+    const now=ac.currentTime;
+    const notes=[523.25,659.25,783.99,1046.50,1318.51];
+    notes.forEach((freq,i)=>{
+      const osc=ac.createOscillator(),gain=ac.createGain();
+      osc.type='triangle';osc.frequency.setValueAtTime(freq,now+i*.13);
+      gain.gain.setValueAtTime(.0001,now+i*.13);
+      gain.gain.exponentialRampToValueAtTime(.20,now+i*.13+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.13+.42);
+      osc.connect(gain);gain.connect(ac.destination);osc.start(now+i*.13);osc.stop(now+i*.13+.45);
+    });
+    const chord=[659.25,783.99,987.77];
+    chord.forEach(freq=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,now+.68);g.gain.exponentialRampToValueAtTime(.10,now+.76);g.gain.exponentialRampToValueAtTime(.0001,now+1.5);o.connect(g);g.connect(ac.destination);o.start(now+.68);o.stop(now+1.55)});
+  }catch(e){}
+}
+document.getElementById('musicToggle').addEventListener('click',()=>musicOn?stopMusic():startMusic());
+document.addEventListener('pointerdown',function firstMusicStart(){if(!musicOn)startMusic();document.removeEventListener('pointerdown',firstMusicStart)}, {once:true});
+
+</script></body></html>
